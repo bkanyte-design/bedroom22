@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cone Lamp — Gallery</title>
+<style>
+  :root { --ease: cubic-bezier(.22,.8,.2,1); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #000; color: #e9e4dc; overflow: hidden;
+    font: 400 14px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .02em; }
+
+  header { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: baseline;
+    padding: 28px 40px; z-index: 5; pointer-events: none; transition: opacity .6s var(--ease); }
+  header h1 { font-weight: 500; font-size: 13px; letter-spacing: .32em; text-transform: uppercase; }
+  header p { color: #8a847b; font-size: 12px; letter-spacing: .12em; }
+
+  #gallery { position: fixed; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr);
+    padding: 84px 40px 40px; gap: 8px; transition: opacity .7s var(--ease); }
+  .card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; border-radius: 4px; transition: transform .9s var(--ease), opacity .7s var(--ease), background .4s; }
+  .card:hover { background: radial-gradient(closest-side, #ffffff0b, #0000); }
+  .card canvas { width: min(88%, 46vh * 540 / 460); aspect-ratio: 540 / 460; display: block; }
+  .card .meta { margin-top: 6px; text-align: center; }
+  .card .name { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; }
+  .card .finish { color: #7c766d; font-size: 12px; margin-top: 3px; }
+  .card .swatch { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+  .card .cta { position: absolute; top: 10px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+    color: #bdb6aa; opacity: 0; transition: opacity .3s; }
+  .card:hover .cta { opacity: 1; }
+  body.in-room #gallery { opacity: 0; pointer-events: none; }
+  body.in-room .card { transform: scale(.94); }
+  body.in-room .card.chosen { opacity: 0; transition: none; }
+  body.in-room header { opacity: 0; }
+
+  #room { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none;
+    transition: opacity .8s var(--ease); }
+  body.in-room #room { opacity: 1; pointer-events: auto; }
+
+  #flyer { position: fixed; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; z-index: 4; display: none;
+    will-change: transform, opacity; }
+
+  #roomUI { position: fixed; inset: auto 0 0 0; display: flex; justify-content: space-between; align-items: flex-end;
+    padding: 28px 40px; z-index: 6; opacity: 0; pointer-events: none; transition: opacity .6s var(--ease) .2s; }
+  body.landed #roomUI { opacity: 1; pointer-events: auto; }
+  #roomUI .label { text-shadow: 0 1px 12px #0008; }
+  #roomUI .label b { display: block; font-weight: 500; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; }
+  #roomUI .label span { color: #d8cfc1; font-size: 12px; }
+  #back { background: #0006; color: #f1ebe2; border: 1px solid #ffffff3a; border-radius: 999px; padding: 10px 18px;
+    font: inherit; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(6px); }
+  #back:hover { background: #000a; }
+
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; color: #6f6a62; letter-spacing: .3em;
+    font-size: 11px; text-transform: uppercase; z-index: 10; background: #000; transition: opacity .6s; }
+  #loading.done { opacity: 0; pointer-events: none; }
+
+  @media (max-width: 760px) {
+    #gallery { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); padding: 72px 12px 12px; }
+    header, #roomUI { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div id="loading">Loading</div>
+
+<header>
+  <h1>Cone Table Lamp</h1>
+  <p>Move to rotate · Click to place</p>
+</header>
+
+<main id="gallery"></main>
+
+<canvas id="room"></canvas>
+<canvas id="flyer" width="540" height="460"></canvas>
+
+<div id="roomUI">
+  <div class="label"><b>Cone Table Lamp</b><span id="roomFinish"></span></div>
+  <button id="back">← Gallery</button>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
